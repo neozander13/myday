@@ -1,0 +1,10 @@
+export TOOLS="$PWD/.tools"
+export JAVA_HOME="$(find "$TOOLS" -path '*/Contents/Home' -type d -maxdepth 3 | head -1)"
+export ANDROID_HOME="$TOOLS/android"
+export ANDROID_USER_HOME="$TOOLS/android-user"
+export GRADLE_USER_HOME="$TOOLS/gradle"
+export PUB_CACHE="$TOOLS/pub"
+export FLUTTER_SUPPRESS_ANALYTICS=true
+export CI=true
+export PATH="$TOOLS/flutter/bin:$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+export HOME="$TOOLS/home"

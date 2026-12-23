@@ -1,0 +1,6 @@
+[Unit]
+Description=Validate and back up My Day
+
+[Service]
+Type=oneshot
+ExecStart=/opt/myday/backup.sh

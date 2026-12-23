@@ -1,0 +1,264 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>Мой день · Пейзаж</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f5;color:#20283c;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}html{color-scheme:only light}main{max-width:420px;margin:auto;padding:16px 0}button,input,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;padding:0;min-width:40px;min-height:42px}button:hover{opacity:.72}
+.bar,.row,footer,.line{display:flex;align-items:center;gap:8px}
+.bar{justify-content:space-between}h2{margin:0}h3{margin:0 0 12px}
+.phone{height:clamp(580px,74vh,760px);border:5px solid #222735;border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:#fff;box-shadow:0 12px 24px #17234115;--accent:#315fd2}
+.top{padding:10px 19px 16px}
+.bar{margin:0 -8px 14px;font-size:21px}
+.bar small{font-size:13px;font-weight:600}
+.scroll{overflow:auto;flex:1;padding:0 12px 12px;scrollbar-width:thin}h2{font-size:32px;letter-spacing:-1px}
+.date{font-size:14px;text-shadow:0 1px 3px #344867;margin-top:4px}
+.row{border-bottom:1px solid #e8ebf2;gap:0;min-height:66px}
+.name{flex:1;text-align:left;overflow-wrap:anywhere;padding:10px 2px;line-height:1.28;font-weight:500}
+.name small{font-size:12px;display:block;color:#727b8f;margin-top:4px;font-weight:400}
+.check:before{content:'';display:grid;place-items:center;margin:auto;width:19px;height:19px;border:1.6px solid #939db1;border-radius:50%}
+.done .check:before{content:'✓';color:white;background:var(--accent);border-color:transparent}
+.done b{text-decoration:line-through;color:#848b9a}b{font-weight:inherit}
+.star{font-size:24px;color:#929bad}
+.on{color:var(--accent)}footer{padding:12px 15px 20px}footer button{border-radius:14px;background:var(--accent);color:white;min-height:50px;width:100%;font-weight:600}
+.fold{font-size:13px;font-weight:600;padding:0 9px;margin:9px 0;border-radius:12px}
+.a{background:#365787;color:white;--accent:#3264c2}
+.a>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.a>*:not(svg){position:relative}
+.a .top{padding-bottom:25px}
+.a .row{background:#fffffff5;border-radius:11px;margin-bottom:5px;color:#1c2941;border:none}
+.a .fold,.a footer button{background:#142c53c9;color:white}
+.a footer button{text-align:left;padding-left:17px}
+.empty{text-align:center;padding:35px 0}
+.shade{position:absolute!important;inset:0;background:#0b152a66;display:flex;align-items:end;z-index:2}
+.phone{height:min(860px,100dvh - 32px);border:0;border-radius:28px}
+.bar{margin-right:0}
+.a .fold,.a footer button,.empty{background:#fffffff5;color:#263c60}
+.a footer button{color:#2358aa}
+.empty{border-radius:14px}
+@media(max-width:480px){main{max-width:none;padding:0}
+.phone{height:100dvh;border-radius:0}}
+button,input,textarea,select{font-family:inherit;accent-color:var(--accent)}
+button{touch-action:manipulation}
+button svg{vertical-align:middle}
+h2{overflow-wrap:anywhere;line-height:1.15}
+.top{max-height:42%;overflow:auto}
+.bar small{margin-left:auto}
+.name small{color:#596781}
+.sheet{width:100%;max-height:100%;overflow:auto;background:#f6f8fc;color:#202e47;padding:18px;border-radius:26px 26px 0 0;box-shadow:0 -6px 40px #223a5a18}
+.drawer{height:100%;width:min(92%,360px);border-radius:0 24px 24px 0;background:white;display:flex;flex-direction:column;gap:6px;padding:22px 14px 14px}
+.drawer button,.panel,.head,.step,.actions,.search,.quick{display:flex;align-items:center;gap:10px}
+.drawer button{padding:0 12px;border-radius:13px;min-height:48px;flex-shrink:0;text-align:left}
+.drawer span{flex:1;overflow-wrap:anywhere}
+.drawer small{color:#61708a;font-size:13px}
+.drawer button.current,.chip.active{background:#e5efff;color:#2156ad;font-weight:600}
+.drawer h4{border-top:1px solid #e6ebf3;margin:10px 0 0;padding:19px 12px 4px;color:#66758c;font-size:13px}
+.drawer .create{margin-top:auto;color:#235abe;font-weight:600;background:#eff5ff}
+.head{justify-content:space-between;margin-bottom:12px}
+.head h3{margin:0;font-size:19px;letter-spacing:-.4px}
+.drawer .head{margin:0 0 6px 12px}
+.drawer .head h3{font-size:24px}
+.head button{color:#65758c}
+.panel,.search,.step{border-radius:13px;padding:0 12px;background:white;min-height:50px}
+.search{background:#f1f4f9;color:#65758c;margin-bottom:8px}
+.sheet input:not([type=checkbox]),.sheet select,textarea{width:100%;min-width:0;background:transparent;color:#25344e;border:0;font-size:16px;padding:12px 0;outline-offset:1px}
+.panel input[name=title]{font-size:18px;font-weight:600}
+.sheet label{display:block;font-size:13px;color:#566680;flex:1;min-width:0}
+.sheet label input,.sheet label select{display:block;border-radius:11px!important;background:white!important;padding:12px 8px!important;margin-top:6px}
+.quick{gap:6px;margin:12px 0}
+.chip{flex:1;border:1px solid #dae2ee;border-radius:20px;font-size:13px;color:#526078;background:white}
+details{margin:14px 0}
+summary{cursor:pointer;color:#285cb2;padding:10px 0}
+.step{margin:4px 0;min-height:42px}
+.step input[type=checkbox]{width:19px;height:19px;flex-shrink:0}
+.step input:checked+input{text-decoration:line-through;color:#718098}
+.step button{color:#516fa3}
+.sheet textarea{resize:vertical;min-height:75px;background:white;border-radius:12px;margin:6px 0;padding:12px}
+.actions{position:sticky;bottom:-18px;background:#f6f8fc;padding:10px 0 18px;margin-bottom:-18px}
+.save{background:#2b60c5;color:white;flex:1;min-height:48px;border-radius:14px;font-weight:600}
+.delete{color:#b43e39}
+#results{overflow-wrap:anywhere}
+#results button{width:100%;padding:8px 12px}#results button:not(:has(span)){display:block}
+#results button:not(:has(span)) small{display:block;margin-top:4px}
+</style>
+<main><section></section></main>
+<template><svg viewBox="0 0 360 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#33558e"/><stop offset=".38" stop-color="#eaa19c"/><stop offset=".58" stop-color="#ffce97"/><stop offset="1" stop-color="#344b81"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h360v700H0z"/><circle cx="284" cy="144" r="44" fill="#ffe5ba"/>
+<path fill="#9c849e" d="M0 230L83 168 117 189 158 176 215 210 325 155 360 175V700H0"/>
+<path fill="#686994" d="M0 205L75 230 130 282 210 274 360 209V700H0"/>
+<path fill="#425781" d="M0 310L84 299 173 330 360 268V700H0"/>
+<path fill="#8995b6" d="M0 355H360V700H0"/>
+<path fill="#53688f" d="M0 364L360 360V395L83 475 0 440"/>
+<path fill="#2f466e" d="M0 383Q100 421 169 494L360 513V700H0"/>
+<path fill="#20375a" d="M0 599Q180 550 360 421V700H0"/>
+<path fill="#142b4c" d="M0 526Q140 627 360 601V700H0"/>
+</svg></template>
+<script>
+const lists=['Личное','Работа','Покупки'],root=document.querySelector('section')
+function day(n=0){let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const fmt=(d,opts)=>new Date(d+'T12:00').toLocaleDateString('ru',opts),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let tasks,state,id
+function resetDemo(){
+id=0;state={v:0,d:day(),open:false}
+tasks=[['Согласовать план на неделю',1,'09:30',1],['Забрать заказ',0,'13:00'],['Купить продукты',2,''],['Тренировка по волейболу',0,'19:30',1],['Позвонить маме',0,'20:30'],['Записаться к врачу',0,'08:00',0,true],['Подготовить отчёт',1,'11:00',0,false,1]].map(([name,l,time,star,done=false,n=0])=>({id:++id,name,l,time,star,done,steps:[],note:'',d:day(n)}));render()}
+
+const paths={
+ menu:'M3 5h18M3 12h18M3 19h18',close:'M6 6l12 12M6 18L18 6',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+ star:'M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',
+ calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+ done:'M3 12l6 6L21 5',plus:'M4 12h16M12 4v16',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7'
+}
+function icon(name,color='currentColor',fill=false){
+ return `<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="${color}" fill="${fill?color:'none'}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${paths[name]}"/></svg>`
+}
+const views=['Мой день','Важное','Запланированные','Все задачи','Выполненные']
+function matches(t,v){
+ switch(v){
+ case 0:return t.d===day()
+ case 1:return t.star
+ case 2:return !!t.d
+ case 3:return true
+ case 4:return t.done
+ default:return t.l===v-5
+ }
+}
+function go(v){state={v,open:false};render()}
+function info(t){
+ return [lists[t.l],t.d&&state.v!==0?fmt(t.d,{day:'numeric',month:'short'}):'',t.time,t.steps.length?`Шаги ${t.steps.filter(x=>x.done).length}/${t.steps.length}`:''].filter(Boolean).map(esc).join(' · ')
+}
+function row(t){
+ return `<div class="row ${t.done?'done':''}">
+ <button aria-label="Выполнение" aria-pressed="${!!t.done}" class="check" onclick="toggleTask(${t.id},'done')"></button>
+ <button class="name" onclick="edit(${t.id})"><b>${esc(t.name)}</b><small>${info(t)}</small></button>
+ <button aria-label="Важное" aria-pressed="${!!t.star}" class="star ${t.star?'on':''}" onclick="toggleTask(${t.id},'star')">${icon('star','currentColor',t.star)}</button></div>`
+}
+function render(){
+ const {v,open}=state
+ const all=tasks.filter(t=>matches(t,v)).sort((a,b)=>((a.d||'z')+(a.time||'24')).localeCompare((b.d||'z')+(b.time||'24')))
+ const left=all.filter(t=>!t.done),done=all.filter(t=>t.done)
+ const content=(v===4?done:left).map(row).join('')
+ root.innerHTML=`<div class="phone a">${document.querySelector('template').innerHTML}
+ <div class="top"><div class="bar"><button aria-label="Списки" onclick="menu()">${icon('menu')}</button>
+ <small>${v===4?'Выполнено · '+done.length:left.length+' в работе'}</small>
+ <button aria-label="Поиск" onclick="menu(true)">${icon('search')}</button></div>
+ <h2>${esc(views[v]??lists[v-5])}</h2>
+ ${v?'':`<div class="date">${fmt(day(),{weekday:'long',day:'numeric',month:'long'})}</div>`}</div>
+ <div class="scroll">${content||'<div class="empty">Здесь пока нет задач</div>'}
+ ${v!==4&&done.length?`<button class="fold" onclick="state.open=${!open};render()">${open?'⌄':'›'}　Выполнено · ${done.length}</button>${open?done.map(row).join(''):''}`:''}</div>
+ ${v===4?'':`<footer><button aria-label="Добавить задачу" onclick="edit()">${icon('plus')}　Добавить задачу</button></footer>`}</div>`
+}
+function toggleTask(key,prop){
+ const t=tasks.find(t=>t.id===key)
+ t[prop]=!t[prop];render()
+}
+function sheet(title,html,drawer=false){
+ document.querySelector('.shade')?.remove()
+ const el=document.createElement('div')
+ el.className='shade'
+ el.innerHTML=`<div class="sheet ${drawer?'drawer':''}" role="dialog" aria-modal="true" aria-label="${title}">
+ <div class="head"><h3>${title}</h3><button aria-label="Закрыть" onclick="render()">${icon('close')}</button></div>${html}</div>`
+ el.onclick=e=>{if(e.target===el)render()}
+ document.querySelector('.phone').append(el)
+ for(const node of el.parentNode.children)node.inert=node!==el
+ return el
+}
+function menu(search=false){
+ const colors=['#c37a12','#cc5167','#735bc4','#3270bc','#238168']
+ const items=[...views,...lists].map((name,v)=>{
+ const count=tasks.filter(t=>matches(t,v)&&(v===4||!t.done)).length
+ return `${v===5?'<h4>Мои списки</h4>':''}<button class="${state.v===v?'current':''}" onclick="go(${v})">
+ ${icon(['sun','star','calendar','list','done'][v]||'list',colors[v%5])}<span>${esc(name)}</span><small>${count}</small></button>`
+ }).join('')
+ const m=sheet('Задачи',`<div class="search">${icon('search')}<input type="search" placeholder="Поиск по задачам"></div>
+ <div id="results">${items}</div><button class="create" onclick="newList()">${icon('plus')}Создать список</button>`,true)
+ const input=m.querySelector('input')
+ if(search)input.focus()
+ input.oninput=()=>{
+ const q=input.value.trim().toLowerCase()
+ const hits=tasks.filter(t=>[t.name,t.note,...t.steps.map(x=>x.name)].some(x=>x.toLowerCase().includes(q)))
+ m.querySelector('#results').innerHTML=!q?items:hits.map(t=>`<button onclick="edit(${t.id})">${t.done?'✓ ':''}${esc(t.name)}<small>${esc(lists[t.l])}</small></button>`).join('')||'<p>Ничего не найдено</p>'
+ }
+}
+function newList(){
+ const f=sheet('Новый список','<form><div class="panel"><input required maxlength="42" placeholder="Название списка"></div><div class="actions"><button class="save">Создать</button></div></form>').querySelector('form')
+ const input=f.querySelector('input');input.focus()
+ input.oninput=()=>input.setCustomValidity('')
+ f.onsubmit=e=>{
+ e.preventDefault()
+ const name=input.value.trim()
+ if(!name||[...views,...lists].some(x=>x.toLowerCase()===name.toLowerCase())){
+ input.setCustomValidity(name?'Такой список уже есть':'Введите название');input.reportValidity();return
+ }
+ lists.push(name);go(lists.length+4)
+ }
+}
+
+function edit(key){
+ const {v}=state
+ const t=tasks.find(t=>t.id===key)||{name:'',l:Math.max(0,v-5),d:day(),time:'',star:v===1,note:'',steps:[]}
+ let star=!!t.star
+ const f=sheet(key?'Карточка задачи':'Новая задача',`<form>
+ <div class="panel"><input name="title" aria-label="Название" required placeholder="Что нужно сделать?" value="${esc(t.name)}">
+ <button class="star" type="button" aria-label="Важное"></button></div>
+ <div class="quick">${['Сегодня','Завтра','Без даты'].map(x=>`<button type="button" class="chip">${x}</button>`).join('')}</div>
+ <div class="line"><label>Дата<input type="date" name="date" value="${t.d}"></label>
+ <label>Время<input type="time" name="time" value="${t.time}"></label></div>
+ <br><label>Список<select name="list">${lists.map((l,i)=>`<option value="${i}" ${i===t.l?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+ <details ${key?'open':''}><summary>Шаги и заметка</summary><div id="steps"></div>
+ <div class="step"><input id="next" placeholder="Добавить шаг"><button aria-label="Добавить шаг" type="button">${icon('plus')}</button></div>
+ <textarea name="note" placeholder="Заметка">${esc(t.note)}</textarea></details>
+ <div class="actions">${key?`<button type="button" class="delete" aria-label="Удалить задачу">${icon('trash')}</button>`:''}
+ <button class="save">${key?'Сохранить':'Добавить задачу'}</button></div></form>`).querySelector('form')
+ const field=name=>f.elements.namedItem(name)
+ const fav=f.querySelector('.star')
+ function showStar(){
+ fav.setAttribute('aria-pressed',star)
+ fav.innerHTML=icon('star',star?'#3264c2':'#818da4',star)
+ }
+ fav.onclick=()=>{star=!star;showStar()};showStar()
+ const date=field('date'),time=field('time')
+ function sync(){
+ f.querySelectorAll('.chip').forEach((btn,i)=>{
+ const value=[day(),day(1),''][i]
+ btn.classList.toggle('active',date.value===value)
+ btn.onclick=()=>{date.value=value;sync()}
+ })
+ time.disabled=!date.value
+ if(!date.value)time.value=''
+ }
+ date.oninput=sync;sync()
+ const next=f.querySelector('#next')
+ function addStep(name,done=false){
+ if(!name.trim())return
+ const row=document.createElement('div')
+ row.className='step'
+ row.innerHTML=`<input type="checkbox" aria-label="Готово" ${done?'checked':''}><input aria-label="Шаг" value="${esc(name.trim())}"><button type="button" aria-label="Убрать шаг">${icon('close')}</button>`
+ row.querySelector('button').onclick=()=>row.remove()
+ f.querySelector('#steps').append(row)
+ }
+ t.steps.forEach(x=>addStep(x.name,x.done))
+ function append(){addStep(next.value);next.value='';next.focus()}
+ next.nextElementSibling.onclick=append
+ next.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();append()}}
+ if(key)f.querySelector('.delete').onclick=e=>{
+ const btn=e.currentTarget
+ btn.textContent='Подтвердить удаление'
+ btn.onclick=()=>{tasks=tasks.filter(x=>x.id!==key);render()}
+ }
+ const title=field('title')
+ title.oninput=()=>title.setCustomValidity('')
+ if(!key)title.focus()
+ f.onsubmit=e=>{
+ e.preventDefault()
+ if(!title.value.trim()){title.setCustomValidity('Введите название задачи');title.reportValidity();return}
+ addStep(next.value)
+ const steps=Array.from(f.querySelectorAll('#steps .step'),r=>({name:r.children[1].value.trim(),done:r.children[0].checked})).filter(x=>x.name)
+ Object.assign(t,{name:title.value.trim(),d:date.value,time:time.value,l:+field('list').value,star,note:field('note').value,steps})
+ if(!key)tasks.push({...t,id:++id,done:false})
+ if(!matches(t,v))go(v>=5?t.l+5:3)
+ else render()
+ }
+}
+document.onkeydown=e=>{if(e.key==='Escape')render()}
+resetDemo()
+</script></html>

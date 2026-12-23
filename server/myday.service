@@ -1,0 +1,20 @@
+[Unit]
+Description=My Day sync
+After=network.target
+
+[Service]
+User=myday
+Group=myday
+WorkingDirectory=/var/lib/myday
+ExecStart=/usr/bin/python3 -I /opt/myday/api.py
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/myday
+MemoryMax=230M
+
+[Install]
+WantedBy=multi-user.target
